@@ -67,7 +67,7 @@ def _(NWBHDF5IO, files, np, pd):
         stimulus = _ogen_file.processing['stimulus']['timestamps'].data[:1000]
 
         electrodes: pd.DataFrame = _ogen_file.electrodes.to_dataframe() 
-    
+
         print(_ogen_file.intervals.keys())
         stim_name = "init_grating_presentations"
         stim_table: pd.DataFrame = _ogen_file.intervals[stim_name].to_dataframe()
@@ -93,13 +93,13 @@ def _(NWBHDF5IO, files, np):
     # probes - read with the '.data' attribute to get the data as a numpy array
     with NWBHDF5IO(files[1], "r") as _f:
         probe_file = _f.read()
-        lfp: np.ndarray = probe_file.acquisition['probe_0_lfp_data'].data[:1000,]  # first 100 samples, first 3 channels
+        lfp: np.ndarray = probe_file.acquisition['probe_0_lfp_data'].data[:,150]  # first 100 samples, first 3 channels
     return (lfp,)
 
 
 @app.cell
 def _(lfp: "np.ndarray", plt):
-    plt.plot(lfp[:, 30])  # Plot the first channel of LFP data
+    plt.plot(lfp[int(.6e7):int(0.65e7)])  # Plot the first channel of LFP data
     return
 
 
